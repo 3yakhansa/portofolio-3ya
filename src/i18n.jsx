@@ -19,7 +19,7 @@ const ID = {
   "What I'm learning now": 'Yang sedang saya pelajari',
   'Generative AI and machine learning': 'Generative AI dan machine learning', 'through the Asah cohort led by Dicoding': 'lewat program Asah dari Dicoding',
   'Prompt engineering and software development': 'Prompt engineering dan software development', 'and practising them in team projects': 'sekaligus mempraktikkannya di project tim',
-  'German and English': 'Bahasa Jerman dan Inggris', 'German at A2 so far, English still improving': 'Jerman sudah level A2, Inggris masih terus di-upgrade',
+  'English and German': 'Bahasa Inggris dan Jerman', 'Intermediate English and A2 German, with Goethe-Zertifikat A2': 'Inggris menengah dan Jerman A2, dengan Sertifikat Goethe A2',
   // Skills
   'Certificates': 'Sertifikat', 'Programming': 'Programming', 'Design': 'Desain', 'Teamwork': 'Teamwork', 'Languages': 'Bahasa',
   'Leadership': 'Leadership', 'Communication': 'Komunikasi', 'Coordination': 'Koordinasi', 'Web Development': 'Web Development',
