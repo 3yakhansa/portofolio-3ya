@@ -24,11 +24,11 @@ export const projects = [
   },
   {
     title: 'MBTI-Based Recommendation Website',
-    role: 'My part: assessment flow logic and the test interface',
+    role: 'My part: the test flow and the test interface',
     card: {
       title: 'KarirMatch',
       author: 'MBTI recommendations',
-      synopsis: 'Students pick their MBTI type, add their interests and get career and study suggestions.',
+      synopsis: 'Students pick their MBTI type, take a short interest test and get major and career suggestions.',
       stats: [
         { value: '16', label: 'MBTI types' },
         { value: '4', label: 'Steps' },
@@ -36,10 +36,12 @@ export const projects = [
       ],
     },
     points: [
-      'Participants first take the free test at 16personalities.com.',
-      'They select their MBTI type and see an initial result based on MBTI alone.',
-      'They then enter their interests and receive the final evaluation.',
+      'Set up the test flow: pick one of 16 MBTI types, see early suggestions, take the interest test, then get the result.',
+      'Built the interface for the testing section.',
+      'Students who do not know their type yet can first take the free test at 16personalities.com.',
     ],
+    challenge: 'Writing questions that take only a short time to answer, so students do not lose focus.',
+    solution: 'The interest test is 12 short statements, each answered on a scale of 1 to 5.',
     shots: [
       shot('test', 'Test interface: choosing an MBTI type'),
       shot('result', 'Result dashboard (sample data)'),

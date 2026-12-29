@@ -1,6 +1,7 @@
 export const links = {
   email: '3yanisa@gmail.com',
   github: 'https://github.com/3yakhansa',
+  instagram: 'https://instagram.com/3ya_khairun',
   linkedin: 'https://linkedin.com/in/triya-khairun-nisa-51340b326',
 }
 export const project = {

@@ -1,5 +1,6 @@
 import { Bot, Code, Palette, Users } from 'lucide-react'
 import { experience } from '../data.js'
+import { useLang } from '../i18n.jsx'
 
 // Same order as `experience` in data.js.
 const marks = [Bot, Palette, Users, Code]
@@ -18,6 +19,7 @@ const track = [
 ].join(' ')
 
 export default function Experience() {
+  const { t } = useLang()
   return (
     <div className="relative lg:h-[700px] lg:overflow-hidden lg:-ml-[clamp(1rem,3vw,2.5rem)]">
       <svg className="absolute left-0 top-0 hidden lg:block" width="520" height="700" viewBox="0 0 520 700" fill="none" aria-hidden="true">
@@ -28,9 +30,9 @@ export default function Experience() {
       </svg>
 
       <div className="mb-8 text-center lg:absolute lg:left-5 lg:top-[350px] lg:w-[280px] lg:-translate-y-1/2 lg:mb-0">
-        <h2 className="text-4xl sm:text-5xl">Experience</h2>
+        <h2 className="text-4xl sm:text-5xl">{t('Experience')}</h2>
         <span className="mx-auto my-4 block h-1 w-14 rounded-full bg-skyblue" />
-        <p>Where I have been learning, teaching and creating.</p>
+        <p>{t('Where I have been learning, teaching and creating.')}</p>
       </div>
 
       <ol className="space-y-6 lg:space-y-0">
@@ -47,10 +49,10 @@ export default function Experience() {
               <span aria-hidden="true" className="hidden lg:block h-0.5 w-8 shrink-0 bg-ocean after:block after:size-2 after:-translate-y-[3px] after:translate-x-7 after:rounded-full after:bg-ocean" />
               <Mark className="hidden sm:block size-10 shrink-0 text-ocean" strokeWidth={1.5} aria-hidden="true" />
               <div className="xp-text min-w-0 max-w-sm lg:max-w-xs xl:max-w-sm">
-                <p className="font-tech text-sm">{when}</p>
-                <h3 className="font-display text-xl leading-tight">{role}</h3>
-                <p className="text-sm font-semibold">{place}</p>
-                <p className="text-sm">{text}</p>
+                <p className="font-tech text-sm">{t(when)}</p>
+                <h3 className="font-display text-xl leading-tight">{t(role)}</h3>
+                <p className="text-sm font-semibold">{t(place)}</p>
+                <p className="text-sm">{t(text)}</p>
               </div>
             </li>
           )

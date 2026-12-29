@@ -1,8 +1,9 @@
 // A small window manager: desktop icons, draggable windows, a taskbar and a Start menu.
 import { useEffect, useRef, useState } from 'react'
-import { Copy, Lock, Minus, Square, X } from 'lucide-react'
+import { Check, Copy, Globe, Lock, Minus, Square, X } from 'lucide-react'
 import { icons } from './Aero.jsx'
 import { links, cv } from './data.js'
+import { useLang } from './i18n.jsx'
 
 const Logo = () => (
   <svg viewBox="-50 -50 100 100" className="size-7" aria-hidden="true">
@@ -12,6 +13,8 @@ const Logo = () => (
 )
 
 function Clock() {
+  const { lang } = useLang()
+  const locale = lang === 'id' ? 'id-ID' : 'en-GB'
   const [now, setNow] = useState(null)
   useEffect(() => {
     setNow(new Date())
@@ -20,8 +23,8 @@ function Clock() {
   }, [])
   return (
     <p className="clock text-right text-xs leading-tight font-tech px-1">
-      {now && <><span className="block">{now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span>
-        <span className="hidden sm:block">{now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span></>}
+      {now && <><span className="block">{now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</span>
+        <span className="hidden sm:block">{now.toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })}</span></>}
     </p>
   )
 }
@@ -34,6 +37,8 @@ export default function Desktop({ apps }) {
   const [big, setBig] = useState([]) // maximized
   const [pos, setPos] = useState({})
   const [menu, setMenu] = useState(false)
+  const [picker, setPicker] = useState(false) // language choice
+  const { lang, setLang, t } = useLang()
   const toFocus = useRef(null)
   const shown = stack.filter((id) => !hidden.includes(id))
   const top = shown.at(-1)
@@ -73,6 +78,7 @@ export default function Desktop({ apps }) {
       const id = a?.getAttribute('href').slice(1)
       if (ids.includes(id)) { e.preventDefault(); openRef.current(id) }
       else if (!e.target.closest('[data-start]')) setMenu(false)
+      if (!e.target.closest('[data-lang]')) setPicker(false)
     }
     document.addEventListener('click', onClick)
     if (ids.includes(location.hash.slice(1))) openRef.current(location.hash.slice(1))
@@ -112,7 +118,8 @@ export default function Desktop({ apps }) {
 
   const onKeyDown = (e) => {
     if (e.key !== 'Escape' || document.documentElement.classList.contains('locked') || e.target.closest('dialog')) return
-    if (menu) setMenu(false)
+    if (picker) setPicker(false)
+    else if (menu) setMenu(false)
     else if (e.target.closest('.win') && top) close(top)
   }
 
@@ -121,9 +128,12 @@ export default function Desktop({ apps }) {
       <nav aria-label="Desktop" className="icons">
         {apps.map((a) => (
           <button key={a.id} type="button" data-icon={a.id} className="icon" onClick={() => open(a.id)}>
-            {icons[a.id]}<span>{a.label}</span>
+            {icons[a.id]}<span>{t(a.label)}</span>
           </button>
         ))}
+        <button type="button" data-lang className="icon" aria-haspopup="dialog" onClick={() => { setMenu(false); setPicker(!picker) }}>
+          {icons.lang}<span>{t('Language')}</span>
+        </button>
         <a href={cv} download className="icon">{icons.cv}<span>CV.pdf</span></a>
       </nav>
 
@@ -138,11 +148,11 @@ export default function Desktop({ apps }) {
               onPointerDown={() => raise(a.id)}>
               <header className="titlebar" onPointerDown={drag(a.id)} onDoubleClick={(e) => !e.target.closest('button') && maximize(a.id)}>
                 <span className="mini" aria-hidden="true">{icons[a.id]}</span>
-                <p id={`title-${a.id}`} className="font-tech font-semibold truncate">{a.title}</p>
+                <p id={`title-${a.id}`} className="font-tech font-semibold truncate">{t(a.title)}</p>
                 <span className="ml-auto flex">
-                  <button type="button" aria-label={`Minimize ${a.label}`} onClick={() => minimize(a.id)}><Minus /></button>
-                  <button type="button" aria-label={`${max ? 'Restore' : 'Maximize'} ${a.label}`} className="max-md:hidden" onClick={() => maximize(a.id)}>{max ? <Copy /> : <Square />}</button>
-                  <button type="button" aria-label={`Close ${a.label}`} className="close" onClick={() => close(a.id)}><X /></button>
+                  <button type="button" aria-label={`${t('Minimize')} ${t(a.label)}`} onClick={() => minimize(a.id)}><Minus /></button>
+                  <button type="button" aria-label={`${t(max ? 'Restore' : 'Maximize')} ${t(a.label)}`} className="max-md:hidden" onClick={() => maximize(a.id)}>{max ? <Copy /> : <Square />}</button>
+                  <button type="button" aria-label={`${t('Close')} ${t(a.label)}`} className="close" onClick={() => close(a.id)}><X /></button>
                 </span>
               </header>
               <div className="win-body" id={a.id}>{a.content}</div>
@@ -157,25 +167,39 @@ export default function Desktop({ apps }) {
           <p className="label px-2 mb-3">AI Engineer / Web Developer</p>
           <ul className="grid grid-cols-3 gap-1">
             {apps.map((a) => (
-              <li key={a.id}><button type="button" className="icon" onClick={() => open(a.id)}>{icons[a.id]}<span>{a.label}</span></button></li>
+              <li key={a.id}><button type="button" className="icon" onClick={() => open(a.id)}>{icons[a.id]}<span>{t(a.label)}</span></button></li>
             ))}
           </ul>
           <div className="mt-3 pt-3 border-t border-ocean/15 flex items-center gap-3 px-2 text-sm font-semibold">
             <a href={links.github} target="_blank" rel="noreferrer" className="underline underline-offset-4">GitHub</a>
             <a href={links.linkedin} target="_blank" rel="noreferrer" className="underline underline-offset-4">LinkedIn</a>
-            <button type="button" data-replay onClick={() => setMenu(false)} className="mi ml-auto flex items-center gap-1 rounded-full px-3 py-1"><Lock className="size-4" /> Lock</button>
+            <button type="button" data-replay onClick={() => setMenu(false)} className="mi ml-auto flex items-center gap-1 rounded-full px-3 py-1"><Lock className="size-4" /> {t('Lock')}</button>
           </div>
+        </div>
+      )}
+
+      {picker && (
+        <div className="langmenu" data-lang role="dialog" aria-label={t('Choose a language')}>
+          <p className="label px-3 pb-2">{t('Choose a language')}</p>
+          {[['id', 'Bahasa Indonesia'], ['en', 'English']].map(([code, name]) => (
+            <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => { setLang(code); setPicker(false) }}>
+              <span className="font-tech uppercase">{code}</span>{name}{lang === code && <Check className="ml-auto size-4" aria-hidden="true" />}
+            </button>
+          ))}
         </div>
       )}
 
       <div className="taskbar">
         <button type="button" data-start className="task" aria-label="Start" aria-expanded={menu} onClick={() => setMenu(!menu)}><Logo /></button>
         {apps.map((a) => (
-          <button key={a.id} type="button" title={a.label} aria-label={a.label} aria-pressed={a.id === top}
+          <button key={a.id} type="button" title={t(a.label)} aria-label={t(a.label)} aria-pressed={a.id === top}
             className={`task ${stack.includes(a.id) ? 'running' : ''}`} onClick={() => fromTaskbar(a.id)}>
             <span className="mini" aria-hidden="true">{icons[a.id]}</span>
           </button>
         ))}
+        <button type="button" data-lang className="task" title={t('Language')} aria-label={t('Language')} aria-expanded={picker} onClick={() => { setMenu(false); setPicker(!picker) }}>
+          <Globe className="size-6 text-ocean" />
+        </button>
         <Clock />
       </div>
     </div>

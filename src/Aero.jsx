@@ -27,5 +27,6 @@ export const icons = {
   about: <Tile fill="gGreen"><circle cx="32" cy="23" r="8" {...white} /><path d="M17 48c0-10 7-14 15-14s15 4 15 14z" {...white} /></Tile>,
   skills: <Tile fill="gBlue"><path d="M29 14h6l1 5 3 1.3 4.300-2.800 4.200 4.200-2.800 4.300L46 29l5 1v6l-5 1-1.300 3 2.800 4.300-4.200 4.200-4.300-2.800-3 1.300-1 5h-6l-1-5-3-1.300-4.300 2.800-4.200-4.200 2.800-4.300L18 37l-5-1v-6l5-1 1.300-3-2.800-4.300 4.200-4.200 4.300 2.800 3-1.300z" {...white} strokeWidth="3.500" /><circle cx="32" cy="33" r="6" {...white} strokeWidth="3.500" /></Tile>,
   experience: <Tile fill="gSun"><rect x="14" y="23" width="36" height="26" rx="5" {...white} /><path d="M25 23v-4q0-3 3-3h8q3 0 3 3v4M14 34q18 8 36 0M32 35v5" {...white} /></Tile>,
+  lang: <Tile fill="gBlue"><circle cx="32" cy="33" r="18" {...white} strokeWidth="3.5" /><path d="M14 33h36M32 15c-12 10-12 26 0 36M32 15c12 10 12 26 0 36" {...white} strokeWidth="3.5" /></Tile>,
   contact: <Tile fill="gGreen"><path d="M16 23h32v23H16zM16 24l16 13 16-13" {...white} /></Tile>,
 }

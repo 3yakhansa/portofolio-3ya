@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Brain, Code, Cpu, Link, MessageCircle, MessagesSquare, Palette, PenTool, Server, Sparkles, Users, Workflow } from '@/components/skill-icons'
 import { IconFolder, DEFAULT_ICONS, type FolderIcon } from '@/components/ui/icon-folder'
 import { skills } from '@/data.js'
+import { useLang } from '@/i18n.jsx'
 
 const blue = 'linear-gradient(135deg,#65b9e8,#2a7fae)'
 const ocean = 'linear-gradient(135deg,#2b6c8a,#19465b)'
@@ -31,16 +32,17 @@ const marks: Record<string, Omit<FolderIcon, 'label'>> = {
 }
 
 export default function Skills() {
+  const { lang, t } = useLang()
   return (
     // data-no-reveal: the folders have their own pop-in animation.
     <div data-no-reveal className="flex flex-wrap justify-center gap-x-6 gap-y-10">
       {Object.entries(skills as Record<string, string[]>).map(([group, list]) => (
-        <div key={group} className="flex w-full justify-center sm:w-[calc(50%-.75rem)] lg:w-[calc(33.333%-1rem)]">
+        <div key={group + lang} className="flex w-full justify-center sm:w-[calc(50%-.75rem)] lg:w-[calc(33.333%-1rem)]">
           <IconFolder
             theme="light"
-            title={group}
-            tags={list}
-            icons={list.filter((name) => marks[name]).slice(0, 4).map((name) => ({ ...marks[name], label: name }))}
+            title={t(group)}
+            tags={list.map((s) => t(s))}
+            icons={list.filter((name) => marks[name]).slice(0, 4).map((name) => ({ ...marks[name], label: t(name) }))}
             showPill={false}
           />
         </div>

@@ -178,12 +178,16 @@ details[open] > :not(summary) { animation: rise .45s var(--ease) backwards; }
 .startmenu { position: absolute; z-index: 21; left: 50%; bottom: calc(var(--bar) + .5rem); translate: -50% 0; width: min(21rem, 100vw - 1rem);
   padding: 1rem .75rem .75rem; border-radius: 1rem; border: 1px solid white; background: rgb(246 251 255 / .97); box-shadow: 0 20px 50px rgb(25 70 120 / .35); animation: rise .25s var(--ease); }
 .startmenu .icon { width: 100%; }
+.langmenu { position: absolute; z-index: 21; right: .5rem; bottom: calc(var(--bar) + .5rem); width: min(15rem, 100vw - 1rem); padding: .75rem .4rem .4rem;
+  border-radius: 1rem; border: 1px solid white; background: rgb(246 251 255 / .97); box-shadow: 0 20px 50px rgb(25 70 120 / .35); animation: rise .25s var(--ease); }
+.langmenu button { display: flex; width: 100%; align-items: center; gap: .75rem; padding: .6rem .75rem; border-radius: .6rem; font-weight: 600; text-align: left; }
+.langmenu button:hover, .langmenu button[aria-pressed=true] { background: white; box-shadow: 0 2px 8px rgb(25 70 120 / .15); }
 
 @media (max-width: 767px) {
   .icons { flex-direction: row; right: .5rem; justify-content: center; align-content: flex-start; }
   .win, .win.max { width: calc(100% - .5rem); left: 50%; top: .25rem; height: calc(100% - var(--bar) - .5rem); max-height: none; translate: -50% 0; border-radius: .9rem; }
   .taskbar { justify-content: flex-start; gap: 0; }
-  .task { width: 2.6rem; }
+  .task { width: 2.25rem; }
   .taskbar .clock { right: .25rem; }
   .titlebar button.max-md\:hidden { display: none; }
 }

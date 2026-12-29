@@ -38,6 +38,8 @@ export interface ReadingMorphCardProps {
   /** When set, the action button is a link that opens in a new tab. */
   href?: string
   resumeLabel?: string
+  /** Translates the control labels. */
+  labels?: (text: string) => string
   /** Shown instead of the label; the label stays as the accessible name. */
   icon?: React.ReactNode
   onResume?: () => void
@@ -199,6 +201,7 @@ export default function ReadingMorphCard({
   scenes,
   href,
   resumeLabel = "Open",
+  labels: l = (s: string) => s,
   icon,
   onResume,
   open,
@@ -569,13 +572,13 @@ export default function ReadingMorphCard({
         ))}
         <div className="rmc-scrim" ref={(el) => { L.scrim = el }} />
         <div className="rmc-ctl" ref={(el) => { L.ctl = el }} style={{ opacity: 0, visibility: "hidden" }}>
-          <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label="Previous screenshot" onClick={() => go(-1)} onPointerUp={stop}>
+          <button type="button" className="rmc-arrow" style={{ left: 10 }} aria-label={l("Previous screenshot")} onClick={() => go(-1)} onPointerUp={stop}>
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
-          <button type="button" className="rmc-arrow" style={{ right: 10 }} aria-label="Next screenshot" onClick={() => go(1)} onPointerUp={stop}>
+          <button type="button" className="rmc-arrow" style={{ right: 10 }} aria-label={l("Next screenshot")} onClick={() => go(1)} onPointerUp={stop}>
             <ChevronRight size={16} aria-hidden="true" />
           </button>
-          <button type="button" className="rmc-zoom" aria-label="Zoom in on screenshot" title="Zoom in" onClick={openViewer} onPointerUp={stop}>
+          <button type="button" className="rmc-zoom" aria-label={l("Zoom in on screenshot")} title={l("Zoom in")} onClick={openViewer} onPointerUp={stop}>
             <ZoomIn size={18} aria-hidden="true" />
           </button>
           <div className="rmc-dots">
@@ -584,7 +587,7 @@ export default function ReadingMorphCard({
                 key={j}
                 type="button"
                 className="rmc-dot"
-                aria-label={"Show screenshot " + (j + 1) + " of " + n}
+                aria-label={l("Show screenshot") + " " + (j + 1) + " / " + n}
                 aria-current={j === current ? "true" : "false"}
                 onClick={() => goTo(j)}
                 onPointerUp={stop}
@@ -631,10 +634,10 @@ export default function ReadingMorphCard({
     {/* Outside the card, so its pointer and key events don't reach the card. */}
     <dialog ref={viewer} className="rmc-view" aria-label={title + " screenshot"} onClick={(e) => { if (e.target === e.currentTarget) viewer.current?.close() }}>
       <div className="rmc-viewbar">
-        <button type="button" aria-label={zoomed ? "Zoom out" : "Zoom in"} onClick={() => setZoomed((z) => !z)}>
+        <button type="button" aria-label={l(zoomed ? "Zoom out" : "Zoom in")} onClick={() => setZoomed((z) => !z)}>
           {zoomed ? <ZoomOut size={18} aria-hidden="true" /> : <ZoomIn size={18} aria-hidden="true" />}
         </button>
-        <button type="button" aria-label="Close" onClick={() => viewer.current?.close()}><X size={18} aria-hidden="true" /></button>
+        <button type="button" aria-label={l("Close")} onClick={() => viewer.current?.close()}><X size={18} aria-hidden="true" /></button>
       </div>
       <div className="rmc-viewbody">
         {scenes[current] && <img src={scenes[current].src} alt={scenes[current].alt} data-zoomed={zoomed} loading="lazy" onClick={() => setZoomed((z) => !z)} />}
