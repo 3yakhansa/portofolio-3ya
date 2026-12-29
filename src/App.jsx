@@ -103,7 +103,7 @@ function About() {
                 {[
                   ['Generative AI and machine learning', 'through the Asah cohort led by Dicoding'],
                   ['Prompt engineering and software development', 'and practising them in team projects'],
-                  ['German and English', 'German at A2 so far, English still improving'],
+                  ['English and German', 'Intermediate English and A2 German, with Goethe-Zertifikat A2'],
                 ].map(([what, how]) => (
                   <li key={what} className="soft-card rounded-2xl frost border-t-4 border-leaf px-4 py-2">
                     <strong className="block leading-snug">{t(what)}</strong>
